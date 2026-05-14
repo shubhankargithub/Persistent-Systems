@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Application — Security Engineer / DevSecOps | Persistent Systems | Shubhankar Chavan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --persistent-midnight: #231E28;
+    --persistent-graphite: #4D4D4D;
+    --persistent-orange: #FD5F07;
+    --persistent-silver: #EEEEEE;
+    --persistent-white: #FFFFFF;
+    --persistent-dark-accent: #1a1620;
+    --accent-glow: 0 0 25px rgba(253,95,7,0.35), 0 0 60px rgba(253,95,7,0.15);
+    --font-display: 'Space Mono', monospace;
+    --font-body: 'Poppins', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--persistent-midnight);
+    color: var(--persistent-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* GEOMETRIC BACKGROUND PATTERN */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(45deg, transparent, transparent 200px, rgba(253,95,7,0.03) 200px, rgba(253,95,7,0.03) 400px),
+      repeating-linear-gradient(-45deg, transparent, transparent 200px, rgba(238,238,238,0.02) 200px, rgba(238,238,238,0.02) 400px);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(253,95,7,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(77,77,77,0.1) 0%, transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:none; } }
+  @keyframes slideIn   { from { opacity:0; transform:translateX(-24px); } to { opacity:1; transform:none; } }
+  @keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+  @keyframes pulse     { 0%,100% { opacity:0.6; } 50% { opacity:1; } }
+  @keyframes glow      { 0%,100% { box-shadow: 0 0 8px rgba(253,95,7,0); } 50% { box-shadow: var(--accent-glow); } }
+  @keyframes shimmer   { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+  @keyframes floatUp   { 0% { transform:translateY(0); opacity:0.8; } 100% { transform:translateY(-8px); opacity:1; } }
+  @keyframes dotPulse  { 0%,100% { opacity:0.3; } 50% { opacity:1; } }
+
+  .wrapper {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: linear-gradient(90deg, var(--persistent-midnight) 0%, rgba(253,95,7,0.05) 50%, var(--persistent-midnight) 100%);
+    border-bottom: 1px solid rgba(253,95,7,0.2);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--persistent-orange);
+    animation: fadeIn 0.6s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topbar::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 50%;
+    height: 100%;
+    border-right: 1px solid rgba(77,77,77,0.3);
+  }
+
+  .topbar-left { display: flex; align-items: center; gap: 12px; z-index: 1; }
+  .topbar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--persistent-orange); animation: dotPulse 2s infinite; }
+  .topbar-status { color: rgba(238,238,238,0.6); }
+  .topbar-right { z-index: 1; }
+
+  /* HEADER */
+  header {
+    padding: 48px 0 32px;
+    animation: fadeUp 0.75s ease 0.1s both;
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .logo-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .logo-box {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--persistent-silver) 0%, rgba(238,238,238,0.8) 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 0 1px rgba(253,95,7,0.2);
+    transition: transform 0.3s ease;
+    animation: floatUp 0.8s ease 0.15s both;
+  }
+
+  .logo-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(253,95,7,0.25), 0 0 0 1px rgba(253,95,7,0.3);
+  }
+
+  .logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+  }
+
+  .logo-box svg {
+    width: 75%;
+    height: 75%;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  .logo-name {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--persistent-white);
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+
+  .logo-tagline {
+    font-size: 11px;
+    color: var(--persistent-graphite);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+  }
+
+  .role-badge {
+    background: linear-gradient(135deg, rgba(253,95,7,0.12) 0%, rgba(77,77,77,0.08) 100%);
+    border: 1px solid rgba(253,95,7,0.25);
+    border-radius: 6px;
+    padding: 20px 24px;
+    text-align: right;
+    animation: fadeUp 0.75s ease 0.2s both;
+  }
+
+  .role-badge .label {
+    font-size: 10px;
+    color: var(--persistent-orange);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .role-badge .title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--persistent-white);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .role-badge .tags {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .role-badge .tag {
+    font-size: 10px;
+    background: rgba(77,77,77,0.3);
+    border: 1px solid rgba(238,238,238,0.2);
+    border-radius: 3px;
+    padding: 4px 10px;
+    color: var(--persistent-silver);
+    font-family: var(--font-display);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(253,95,7,0.3) 20%, rgba(253,95,7,0.3) 80%, transparent);
+    margin: 32px 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, rgba(77,77,77,0.08) 0%, rgba(253,95,7,0.05) 100%);
+    border: 1px solid rgba(253,95,7,0.2);
+    border-radius: 8px;
+    padding: 52px 48px;
+    overflow: hidden;
+    animation: fadeUp 0.85s ease 0.25s both;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: linear-gradient(135deg, rgba(253,95,7,0.1), transparent);
+    border-radius: 50%;
+    transform: translate(100px, -100px);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 200px; height: 200px;
+    background: linear-gradient(135deg, rgba(77,77,77,0.1), transparent);
+    border-radius: 50%;
+    transform: translate(-80px, 80px);
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--persistent-orange);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--persistent-white);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .hero-headline .accent {
+    color: var(--persistent-orange);
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: rgba(238,238,238,0.75);
+    max-width: 560px;
+    line-height: 1.8;
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 32px;
+    position: relative;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--persistent-orange);
+    line-height: 1;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--persistent-graphite);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+  }
+
+  /* SECTION GENERIC */
+  .section {
+    margin-top: 56px;
+    animation: fadeUp 0.85s ease both;
+  }
+
+  .section-num { order: 1; }
+  .section-title { order: 2; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-number {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--persistent-orange);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    min-width: 30px;
+  }
+
+  .section-title-text {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--persistent-white);
+    font-weight: 600;
+  }
+
+  .section-underline {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(253,95,7,0.4) 0%, transparent 100%);
+  }
+
+  /* LETTER BODY */
+  .letter-section {
+    background: linear-gradient(135deg, rgba(77,77,77,0.06) 0%, rgba(253,95,7,0.03) 100%);
+    border-left: 3px solid var(--persistent-orange);
+    border-radius: 4px;
+    padding: 36px 40px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(238,238,238,0.85);
+  }
+
+  .letter-section p {
+    margin-bottom: 16px;
+  }
+
+  .letter-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .letter-section strong {
+    color: var(--persistent-orange);
+    font-weight: 600;
+  }
+
+  .salutation {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--persistent-white);
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* WHY SECTION */
+  .why-section {
+    background: linear-gradient(135deg, rgba(77,77,77,0.06) 0%, rgba(253,95,7,0.03) 100%);
+    border-radius: 6px;
+    padding: 40px 44px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(238,238,238,0.85);
+  }
+
+  .why-section p {
+    margin-bottom: 16px;
+  }
+
+  .why-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .why-section strong {
+    color: var(--persistent-orange);
+    font-weight: 600;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .why-item {
+    background: rgba(253,95,7,0.08);
+    border: 1px solid rgba(253,95,7,0.2);
+    border-radius: 4px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+
+  .why-item-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .why-item-text {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--persistent-orange);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: linear-gradient(135deg, rgba(77,77,77,0.1) 0%, rgba(253,95,7,0.05) 100%);
+    border: 1px solid rgba(253,95,7,0.15);
+    border-radius: 6px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--persistent-orange), rgba(253,95,7,0.5));
+  }
+
+  .skill-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(253,95,7,0.4);
+    box-shadow: var(--accent-glow);
+  }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .skill-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--persistent-white);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    color: rgba(238,238,238,0.65);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 10px;
+    font-family: var(--font-display);
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid rgba(253,95,7,0.3);
+    color: var(--persistent-orange);
+    background: rgba(253,95,7,0.05);
+  }
+
+  /* COMMITMENT */
+  .commitment-section {
+    background: linear-gradient(135deg, rgba(253,95,7,0.1) 0%, rgba(77,77,77,0.08) 100%);
+    border: 1px solid rgba(253,95,7,0.25);
+    border-radius: 6px;
+    padding: 40px 44px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(238,238,238,0.85);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .commitment-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--persistent-orange), rgba(253,95,7,0.3));
+  }
+
+  .commitment-section p {
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .commitment-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .commitment-section strong {
+    color: var(--persistent-orange);
+    font-weight: 600;
+  }
+
+  /* CONTACT SECTION */
+  .contact-section {
+    background: linear-gradient(135deg, rgba(77,77,77,0.1) 0%, rgba(253,95,7,0.04) 100%);
+    border: 1px solid rgba(77,77,77,0.2);
+    border-radius: 6px;
+    padding: 40px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .signoff-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--persistent-white);
+    letter-spacing: 1px;
+  }
+
+  .signoff-name .accent {
+    color: var(--persistent-orange);
+  }
+
+  .signoff-uni {
+    font-size: 13px;
+    color: var(--persistent-graphite);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    font-family: var(--font-display);
+  }
+
+  .hr-email {
+    background: linear-gradient(135deg, rgba(253,95,7,0.15), rgba(77,77,77,0.1));
+    border: 1px solid rgba(253,95,7,0.3);
+    border-radius: 4px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hr-email .label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--persistent-orange);
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .hr-email a {
+    color: var(--persistent-white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px dashed rgba(253,95,7,0.5);
+    padding-bottom: 1px;
+    transition: color 0.2s;
+  }
+
+  .hr-email a:hover {
+    color: var(--persistent-orange);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 4px;
+    background: rgba(77,77,77,0.1);
+    border: 1px solid rgba(77,77,77,0.2);
+    transition: all 0.25s ease;
+    color: var(--persistent-white);
+  }
+
+  .contact-link:hover {
+    background: rgba(253,95,7,0.12);
+    border-color: rgba(253,95,7,0.35);
+    transform: translateY(-2px);
+  }
+
+  .contact-link .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-link-label {
+    font-size: 10px;
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--persistent-graphite);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .contact-link-value {
+    font-size: 13px;
+    color: var(--persistent-orange);
+    font-weight: 500;
+  }
+
+  /* CLOSING WISH */
+  .closing-wish {
+    margin-top: 80px;
+    text-align: center;
+    padding: 64px 24px 56px;
+    position: relative;
+  }
+
+  .closing-wish::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 200px;
+    background: radial-gradient(ellipse, rgba(253,95,7,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .closing-wish-text {
+    font-family: var(--font-display);
+    font-size: clamp(16px, 3vw, 26px);
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--persistent-orange);
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    letter-spacing: 0.5px;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .closing-wish-text .accent {
+    color: var(--persistent-silver);
+  }
+
+  .closing-wish-sub {
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(238,238,238,0.35);
+    font-family: var(--font-display);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 0;
+    padding: 20px 24px 32px;
+    border-top: 1px solid rgba(77,77,77,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: rgba(238,238,238,0.25);
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+  }
+
+  footer a {
+    color: rgba(253,95,7,0.45);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    color: var(--persistent-orange);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .header-inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .role-badge {
+      text-align: left;
+    }
+
+    .role-badge .tags {
+      justify-content: flex-start;
+    }
+
+    .hero { padding: 32px 24px; }
+    .letter-section, .why-section, .commitment-section, .contact-section { padding: 24px 20px; }
+    .hero-stats { gap: 20px; }
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-dot"></div>
+    <span class="topbar-status">Application Document</span>
+  </div>
+  <div class="topbar-right">Security Engineer / DevSecOps · Persistent Systems · 2026</div>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-section">
+        <div class="logo-box">
+          <!-- Persistent Systems Official Logo via public CDN -->
+          <img
+            src="https://www.persistent.com/wp-content/uploads/2020/09/persistent-icon-2020.png"
+            alt="Persistent Systems Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <!-- Fallback SVG representing Persistent's infinity P symbol -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+            <!-- Stylized infinity P symbol -->
+            <g fill="#231E28">
+              <circle cx="50" cy="35" r="18"/>
+              <path d="M 50 52 Q 70 52 70 70 Q 70 88 50 88 Q 30 88 30 70 L 32 70 Q 32 86 50 86 Q 68 86 68 70 Q 68 54 50 54 Q 36 54 30 65"/>
+            </g>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#FD5F07" stroke-width="1.5" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">Persistent</div>
+          <div class="logo-tagline">See Beyond</div>
+        </div>
+      </div>
+
+      <div class="role-badge">
+        <span class="label">Position</span>
+        <div class="title">Security Engineer<br/>/ DevSecOps Specialist</div>
+        <div class="tags">
+          <span class="tag">IT Services</span>
+          <span class="tag">Cloud Security</span>
+          <span class="tag">2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- HERO -->
+  <section class="hero reveal">
+    <div class="hero-eyebrow">Application Letter</div>
+    <h1 class="hero-headline">
+      Shubhankar Chavan<br/>
+      <span class="accent">Security Engineer</span>
+    </h1>
+    <p class="hero-subtitle">
+      A dedicated technologist from MIT-ADT University, committed to building secure cloud-native applications and strengthening DevSecOps practices — ready to help Persistent Systems protect the digital transformations of enterprises worldwide.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-value">DevSecOps</span>
+        <span class="stat-label">Mindset</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">Cloud</span>
+        <span class="stat-label">Native</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">API</span>
+        <span class="stat-label">Security</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">Secure</span>
+        <span class="stat-label">Pipeline</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALUTATION + OPENING -->
+  <section class="section reveal">
+    <div class="section-header">
+      <span class="section-number">01 /</span>
+      <span class="section-title-text">Letter of Application</span>
+      <span class="section-underline"></span>
+    </div>
+    <div class="letter-section">
+      <div class="salutation">Dear Hiring Team at Persistent Systems,</div>
+      <p>
+        I am writing with genuine enthusiasm to apply for the position of
+        <strong>Security Engineer / DevSecOps Specialist</strong> at Persistent Systems.
+        As a technology student at MIT-ADT University, I have been impressed by Persistent's
+        transformation into a global leader in digital engineering and cloud transformation.
+        Your tagline — <strong>"See Beyond, Rise Above"</strong> — encapsulates exactly the mindset
+        I bring to every security challenge: anticipation, proactive defense, and a commitment to excellence.
+      </p>
+      <p>
+        What draws me to Persistent is your holistic approach to enterprise security — from
+        cloud infrastructure and API protection to the intelligent automation of security in modern CI/CD pipelines.
+        These are the frontiers of application security today, and I am excited by the opportunity
+        to contribute to your mission of enabling secure, scalable digital transformation for Fortune 500 enterprises.
+      </p>
+      <p>
+        I respectfully submit this application and welcome the opportunity to discuss how my technical foundation,
+        security mindset, and collaborative spirit can strengthen Persistent's commitment to protecting client infrastructure
+        and accelerating their journey to secure, modern cloud ecosystems.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHY PERSISTENT -->
+  <section class="section reveal">
+    <div class="section-header">
+      <span class="section-number">02 /</span>
+      <span class="section-title-text">Why Persistent Systems</span>
+      <span class="section-underline"></span>
+    </div>
+    <div class="why-section">
+      <p>
+        Persistent's positioning at the intersection of <strong>cloud transformation and enterprise security</strong>
+        is precisely where I want to build my career. Your brand values — Ingenious, Responsible, Persistent, Confident —
+        resonate with me deeply. Security engineering demands all of these: the ingenuity to architect novel threat models,
+        the responsibility to protect critical systems, the persistence to defend against evolving threats, and the confidence
+        to make difficult trade-off decisions.
+      </p>
+      <p>
+        Persistent's offerings in DevSecOps, Cloud Security, and API Security are essential to enterprises navigating
+        digital transformation. I am committed to contributing to those capabilities — from helping teams integrate security
+        testing into their CI/CD pipelines, to securing cloud-native workloads, to building APIs that are resilient by design.
+        Your global reach across industries (BFSI, Healthcare, Software & Hi-Tech) also appeals to me — each sector brings unique
+        security challenges that sharpen expertise and broaden perspective.
+      </p>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-item-icon">🌍</div>
+          <div class="why-item-text">Global Digital<br/>Transformation</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">🔒</div>
+          <div class="why-item-text">Enterprise IT<br/>Security</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">☁️</div>
+          <div class="why-item-text">Cloud Native<br/>Architecture</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">🤝</div>
+          <div class="why-item-text">Values-Driven<br/>Culture</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section class="section reveal">
+    <div class="section-header">
+      <span class="section-number">03 /</span>
+      <span class="section-title-text">What I Bring to Persistent</span>
+      <span class="section-underline"></span>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <span class="skill-icon">🔀</span>
+        <div class="skill-title">DevSecOps</div>
+        <div class="skill-desc">
+          Integrated security mindset: automating vulnerability detection, enforcing security gates
+          in CI/CD pipelines, and collaborating with dev teams on secure-by-design practices.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">CI/CD Integration</span>
+          <span class="skill-tag">Security Gates</span>
+          <span class="skill-tag">Pipeline Hardening</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">☁️</span>
+        <div class="skill-title">Cloud Security</div>
+        <div class="skill-desc">
+          Cloud-native security architecture: securing containerized workloads, managing cloud access,
+          hardening infrastructure-as-code, and implementing defense in depth across multi-cloud environments.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Container Security</span>
+          <span class="skill-tag">IaC Hardening</span>
+          <span class="skill-tag">Cloud Access</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🔌</span>
+        <div class="skill-title">API Security</div>
+        <div class="skill-desc">
+          Securing modern APIs: authentication/authorization design, threat modeling for API ecosystems,
+          protecting against injection attacks, and implementing rate limiting and access controls.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">OAuth / JWT</span>
+          <span class="skill-tag">API Threats</span>
+          <span class="skill-tag">Rate Limiting</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🔎</span>
+        <div class="skill-title">SAST / DAST</div>
+        <div class="skill-desc">
+          Source and dynamic application security testing: analyzing code for vulnerabilities,
+          conducting runtime security assessments, and supporting remediation workflows.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Code Analysis</span>
+          <span class="skill-tag">Runtime Testing</span>
+          <span class="skill-tag">Remediation</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🐳</span>
+        <div class="skill-title">Container Security</div>
+        <div class="skill-desc">
+          Securing containerized applications: image scanning, runtime protection, registry security,
+          and orchestration hardening in Kubernetes and similar platforms.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Image Scanning</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Registry Access</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">⚙️</span>
+        <div class="skill-title">Security Mindset</div>
+        <div class="skill-desc">
+          Continuous learning: staying current with emerging threats, understanding attacker tactics,
+          and bringing forward-thinking perspectives to secure architecture and design discussions.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Threat Intelligence</span>
+          <span class="skill-tag">Architecture</span>
+          <span class="skill-tag">Mentorship</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMMITMENT -->
+  <section class="section reveal">
+    <div class="section-header">
+      <span class="section-number">04 /</span>
+      <span class="section-title-text">My Commitment</span>
+      <span class="section-underline"></span>
+    </div>
+    <div class="commitment-section">
+      <p>
+        Security is not a feature to be bolted on at the end — it is a first-class responsibility
+        embedded throughout the development lifecycle. I embrace this principle wholeheartedly and commit to
+        approaching every project, every code review, every architecture discussion with the discipline and
+        rigor that protecting enterprise systems demands.
+      </p>
+      <p>
+        I will invest continuously in my technical growth — earning relevant certifications, exploring
+        new attack vectors and defense mechanisms, and contributing to Persistent's internal knowledge base
+        with fresh research and perspectives. I am also deeply committed to collaboration: translating security
+        concepts for engineering teams, facilitating conversations between developers and security specialists,
+        and fostering a culture where <strong>everyone owns security.</strong>
+      </p>
+      <p>
+        I am eager to learn from Persistent's world-class engineers, contribute to real-world projects
+        that protect Fortune 500 enterprises, and grow into a professional who embodies your brand promise:
+        <strong>"See beyond today's threats, rise above the competition in security."</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section reveal">
+    <div class="section-header">
+      <span class="section-number">05 /</span>
+      <span class="section-title-text">Connect With Me</span>
+      <span class="section-underline"></span>
+    </div>
+    <div class="contact-section">
+      <div>
+        <div class="signoff-name">Shubhankar <span class="accent">Chavan</span></div>
+        <div class="signoff-uni">MIT-ADT University · Security Engineer / DevSecOps Specialist</div>
+      </div>
+
+      <div class="hr-email">
+        <span class="label">📧 HR / Careers</span>
+        <a href="mailto:info@persistent.com">info@persistent.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://careers.persistent.com" target="_blank" rel="noopener">careers.persistent.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://in.indeed.com/cmp/Persistent-Systems/jobs?q=cyber+security&l=Pune" target="_blank" rel="noopener">Job Portal ↗</a>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-link" href="mailto:shubhankarchavan01@gmail.com">
+          <span class="icon">✉️</span>
+          <span>
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">shubhankarchavan01@gmail.com</span>
+          </span>
+        </a>
+        <a class="contact-link" href="tel:+919657526862">
+          <span class="icon">📞</span>
+          <span>
+            <span class="contact-link-label">Phone</span>
+            <span class="contact-link-value">+91-9657526862</span>
+          </span>
+        </a>
+        <a class="contact-link" href="https://shubhankargithub.github.io/SHUBHANKAR/" target="_blank" rel="noopener">
+          <span class="icon">🌐</span>
+          <span>
+            <span class="contact-link-label">Portfolio</span>
+            <span class="contact-link-value">shubhankargithub.github.io</span>
+          </span>
+        </a>
+        <a class="contact-link" href="https://github.com/shubhankargithub" target="_blank" rel="noopener">
+          <span class="icon">💻</span>
+          <span>
+            <span class="contact-link-label">GitHub</span>
+            <span class="contact-link-value">github.com/shubhankargithub</span>
+          </span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/shubhankarchavan/" target="_blank" rel="noopener">
+          <span class="icon">🔗</span>
+          <span>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/shubhankarchavan</span>
+          </span>
+        </a>
+        <a class="contact-link" href="http://g.co/kgs/Z9ug8w" target="_blank" rel="noopener">
+          <span class="icon">🔍</span>
+          <span>
+            <span class="contact-link-label">Google Profile</span>
+            <span class="contact-link-value">g.co/kgs/Z9ug8w</span>
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING WISH -->
+  <div class="closing-wish reveal">
+    <div class="closing-wish-text">
+      "Wishing <span class="accent">Persistent Systems</span> continued success and leadership in securing the digital transformations of enterprises worldwide."
+    </div>
+    <div class="closing-wish-sub">— Shubhankar Chavan · MIT-ADT University · 2026</div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Shubhankar Chavan · Application Document · All Rights Reserved</span>
+  <span>
+    <a href="https://www.persistent.com" target="_blank" rel="noopener">persistent.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://careers.persistent.com" target="_blank" rel="noopener">careers.persistent.com</a>
+  </span>
+</footer>
+
+<script>
+  // Intersection Observer for scroll-reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observerOptions = { threshold: 0.08, rootMargin: '0px 0px -50px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, observerOptions);
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger skill cards
+  document.querySelectorAll('.skill-card').forEach((card, idx) => {
+    card.style.animationDelay = (idx * 0.08) + 's';
+  });
+</script>
+</body>
+</html>
